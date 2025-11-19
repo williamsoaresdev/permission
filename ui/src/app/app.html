@@ -1,0 +1,16 @@
+<mat-toolbar color="primary">
+  <span>{{ title() }}</span>
+  <span class="spacer"></span>
+  <button mat-button routerLink="/permissions">
+    <mat-icon>assignment</mat-icon>
+    Permissões
+  </button>
+  <button mat-button routerLink="/permission-types">
+    <mat-icon>category</mat-icon>
+    Tipos
+  </button>
+</mat-toolbar>
+
+<div class="container">
+  <router-outlet />
+</div>

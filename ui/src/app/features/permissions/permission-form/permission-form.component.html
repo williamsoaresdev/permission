@@ -1,0 +1,60 @@
+<mat-card>
+  <mat-card-header>
+    <mat-card-title>{{ isEditMode() ? 'Editar Permissão' : 'Nova Permissão' }}</mat-card-title>
+  </mat-card-header>
+
+  <mat-card-content>
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Nome do Empregado</mat-label>
+        <input matInput formControlName="nombreEmpleado" required>
+        @if (form.get('nombreEmpleado')?.hasError('required') && form.get('nombreEmpleado')?.touched) {
+          <mat-error>Nome é obrigatório</mat-error>
+        }
+        @if (form.get('nombreEmpleado')?.hasError('minlength')) {
+          <mat-error>Nome deve ter no mínimo 3 caracteres</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Sobrenome do Empregado</mat-label>
+        <input matInput formControlName="apellidoEmpleado" required>
+        @if (form.get('apellidoEmpleado')?.hasError('required') && form.get('apellidoEmpleado')?.touched) {
+          <mat-error>Sobrenome é obrigatório</mat-error>
+        }
+        @if (form.get('apellidoEmpleado')?.hasError('minlength')) {
+          <mat-error>Sobrenome deve ter no mínimo 3 caracteres</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Tipo de Permissão</mat-label>
+        <mat-select formControlName="tipoPermiso" required>
+          @for (type of permissionTypes(); track type.id) {
+            <mat-option [value]="type.id">{{ type.descripcion }}</mat-option>
+          }
+        </mat-select>
+        @if (form.get('tipoPermiso')?.hasError('required') && form.get('tipoPermiso')?.touched) {
+          <mat-error>Tipo de permissão é obrigatório</mat-error>
+        }
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Data da Permissão</mat-label>
+        <input matInput [matDatepicker]="picker" formControlName="fechaPermiso" required>
+        <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+        <mat-datepicker #picker></mat-datepicker>
+        @if (form.get('fechaPermiso')?.hasError('required') && form.get('fechaPermiso')?.touched) {
+          <mat-error>Data é obrigatória</mat-error>
+        }
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button mat-raised-button type="button" (click)="onCancel()">Cancelar</button>
+        <button mat-raised-button color="primary" type="submit" [disabled]="form.invalid || loading()">
+          {{ isEditMode() ? 'Atualizar' : 'Criar' }}
+        </button>
+      </div>
+    </form>
+  </mat-card-content>
+</mat-card>

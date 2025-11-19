@@ -1,0 +1,36 @@
+# ==================================
+# ROOT GITIGNORE
+# ==================================
+# Os subprojetos (api/ e ui/) têm seus próprios .gitignore
+# Este arquivo trata apenas de arquivos na raiz
+
+# IDE / Editor (global)
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Logs globais
+*.log
+logs/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Docker
+docker-volumes/
+*.pid
+
+# Temp files
+nul
+*.tmp
+*.bak
+*.cache

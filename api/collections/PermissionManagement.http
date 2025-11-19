@@ -1,0 +1,167 @@
+###############################################
+# Permission Management API - REST Client
+# Use com extensão REST Client do VS Code
+###############################################
+
+@baseUrl = https://localhost:7000
+@contentType = application/json
+
+### Variables (atualize após criar uma permissão)
+@permissionId = 1
+
+###############################################
+# 1. Request Permission (Create)
+###############################################
+
+# @name createPermission
+POST {{baseUrl}}/api/permissions/request
+Content-Type: {{contentType}}
+
+{
+  "nombreEmpleado": "João",
+  "apellidoEmpleado": "Silva",
+  "tipoPermiso": 1,
+  "fechaPermiso": "2025-11-20T10:00:00Z"
+}
+
+###############################################
+# 2. Get All Permissions
+###############################################
+
+# @name getAllPermissions
+GET {{baseUrl}}/api/permissions
+
+###############################################
+# 3. Get Permission By ID
+###############################################
+
+# @name getPermissionById
+GET {{baseUrl}}/api/permissions/{{permissionId}}
+
+###############################################
+# 4. Modify Permission (Update)
+###############################################
+
+# @name modifyPermission
+PUT {{baseUrl}}/api/permissions/modify
+Content-Type: {{contentType}}
+
+{
+  "id": {{permissionId}},
+  "nombreEmpleado": "João",
+  "apellidoEmpleado": "Silva Santos",
+  "tipoPermiso": 2,
+  "fechaPermiso": "2025-11-21T14:00:00Z"
+}
+
+###############################################
+# TEST SCENARIOS
+###############################################
+
+###############################################
+# Create Multiple Permissions
+###############################################
+
+### Create - Vacaciones
+POST {{baseUrl}}/api/permissions/request
+Content-Type: {{contentType}}
+
+{
+  "nombreEmpleado": "Maria",
+  "apellidoEmpleado": "Santos",
+  "tipoPermiso": 1,
+  "fechaPermiso": "2025-12-15T09:00:00Z"
+}
+
+### Create - Licencia Médica
+POST {{baseUrl}}/api/permissions/request
+Content-Type: {{contentType}}
+
+{
+  "nombreEmpleado": "Pedro",
+  "apellidoEmpleado": "Oliveira",
+  "tipoPermiso": 2,
+  "fechaPermiso": "2025-11-19T08:00:00Z"
+}
+
+### Create - Permiso Personal
+POST {{baseUrl}}/api/permissions/request
+Content-Type: {{contentType}}
+
+{
+  "nombreEmpleado": "Ana",
+  "apellidoEmpleado": "Costa",
+  "tipoPermiso": 3,
+  "fechaPermiso": "2025-11-22T13:00:00Z"
+}
+
+### Create - Día Libre
+POST {{baseUrl}}/api/permissions/request
+Content-Type: {{contentType}}
+
+{
+  "nombreEmpleado": "Carlos",
+  "apellidoEmpleado": "Mendes",
+  "tipoPermiso": 4,
+  "fechaPermiso": "2025-11-25T10:00:00Z"
+}
+
+### Create - Permiso de Estudio
+POST {{baseUrl}}/api/permissions/request
+Content-Type: {{contentType}}
+
+{
+  "nombreEmpleado": "Julia",
+  "apellidoEmpleado": "Ferreira",
+  "tipoPermiso": 5,
+  "fechaPermiso": "2025-12-01T08:00:00Z"
+}
+
+###############################################
+# Error Cases
+###############################################
+
+### Get Non-Existent Permission (404)
+GET {{baseUrl}}/api/permissions/9999
+
+### Modify Non-Existent Permission (404)
+PUT {{baseUrl}}/api/permissions/modify
+Content-Type: {{contentType}}
+
+{
+  "id": 9999,
+  "nombreEmpleado": "Test",
+  "apellidoEmpleado": "User",
+  "tipoPermiso": 1,
+  "fechaPermiso": "2025-11-20T10:00:00Z"
+}
+
+### Create With Invalid Data (400)
+POST {{baseUrl}}/api/permissions/request
+Content-Type: {{contentType}}
+
+{
+  "nombreEmpleado": "",
+  "apellidoEmpleado": "",
+  "tipoPermiso": 0,
+  "fechaPermiso": "2025-11-20T10:00:00Z"
+}
+
+###############################################
+# Health Checks & Monitoring
+###############################################
+
+### Elasticsearch Health
+GET http://localhost:9200/_cluster/health
+
+### View All Permissions in Elasticsearch
+GET http://localhost:9200/permissions/_search?pretty
+
+### Elasticsearch - Count Permissions
+GET http://localhost:9200/permissions/_count
+
+### Kafka UI (Access in browser)
+# http://localhost:8080
+
+### Kibana (Access in browser)
+# http://localhost:5601

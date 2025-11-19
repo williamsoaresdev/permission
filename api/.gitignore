@@ -1,0 +1,146 @@
+# ==================================
+# .NET / Visual Studio
+# ==================================
+
+# Build results
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Ww][Ii][Nn]32/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Ll]og/
+[Ll]ogs/
+out/
+publish/
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+
+# Visual Studio
+.vs/
+*.vcxproj.filters
+*.vcxproj.user
+
+# ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+# JetBrains Rider
+.idea/
+*.sln.iml
+
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# ==================================
+# .NET Packages & Dependencies
+# ==================================
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+**/packages/*
+
+# Paket
+.paket/paket.exe
+paket-files/
+
+# ==================================
+# Database
+# ==================================
+
+*.mdf
+*.ldf
+*.ndf
+
+# EF Core Migrations (manter Designer.cs pode ser útil)
+# **/Migrations/*.Designer.cs
+
+# ==================================
+# Test Results
+# ==================================
+
+[Tt]est[Rr]esult*/
+[Bb]uild[Ll]og.*
+*.trx
+*.coverage
+*.coveragexml
+TestResults/
+
+# ==================================
+# Build & Compiled Files
+# ==================================
+
+*.dll
+*.exe
+*.pdb
+*.cache
+*.ilk
+*.meta
+*.obj
+*.iobj
+*.pch
+*.ipdb
+*.pgc
+*.pgd
+*.rsp
+*.sbr
+*.tlb
+*.tli
+*.tlh
+*.tmp_proj
+*.vspscc
+*.vssscc
+.builds
+
+# ==================================
+# Environment & Config
+# ==================================
+
+.env
+.env.local
+.env.*.local
+appsettings.Development.json
+appsettings.Local.json
+
+# ==================================
+# Mono & Other
+# ==================================
+
+mono_crash.*
+
+# ==================================
+# OS Files
+# ==================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# ==================================
+# Temp & Misc
+# ==================================
+
+*.tmp
+*.bak
+*.swp
+*~
+nul
